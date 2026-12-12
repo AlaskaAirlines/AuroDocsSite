@@ -180,6 +180,7 @@ import {
   // ./scripts/build-page-imports.js
   // content located in ./src/content/markdown
   A11yStatement,
+  AiAssistants, // auro-cli AI tooling setup
   NodeSupport,
   AuroSupport, // FAQ page
   Codetest, // interview test
@@ -599,6 +600,7 @@ function App() {
               {/* Getting Started/developers */}
               <Route path="/getting-started/developers" element={<Onboarding />} />
               <Route path="/getting-started/developers/compliance" element={<Compliance />} />
+              <Route path="/getting-started/developers/ai-assistants" element={<AiAssistants />} />
               <Route path="/officehours" element={<Officehours />} />
 
               {/* Design tokens */}
