@@ -19,6 +19,14 @@ Auro components are framework-agnostic custom elements (web components) that wor
 - [Office hours](https://auro.alaskaair.com/officehours): How to reach the Auro team during office hours.
 - [Accessibility statement](https://auro.alaskaair.com/a11y-statement): Auro's commitment to accessibility.
 
+## AI tooling
+
+Before writing Auro markup in a project, run `npx auro init` (from `@aurodesignsystem/auro-cli`). It writes an `AGENTS.md` with the exact tag names, attributes, events, slots, and CSS parts of the Auro components that project has installed, plus JSX or Svelte types and VS Code completions. Prefer that file over this site's component pages when both are available, because it matches the installed versions and the project's registered tag names.
+
+- [Using Auro with AI assistants](https://auro.alaskaair.com/getting-started/developers/ai-assistants): Set up `auro init`, look up a component's API with `auro component <name>`, and print an Auro overview for a chat with `auro context`.
+- [auro-cli README](https://github.com/AlaskaAirlines/auro-cli#readme): Full reference for every auro-cli command, including `auro init`, `auro context`, `auro component`, `auro cem`, and `auro cem-check`.
+- [auro-cli on npm](https://www.npmjs.com/package/@aurodesignsystem/auro-cli): The `@aurodesignsystem/auro-cli` package.
+
 ## Design foundations
 
 - [Color overview](https://auro.alaskaair.com/color/overview): Introduction to Auro's color system.
