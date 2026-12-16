@@ -4,6 +4,8 @@ AI assistants that write Auro markup from memory often get tag names, attributes
 
 Use `auro init` in any app that uses Auro. The other commands on this page help when you can't run `auro init`, or when you need one component's API mid-task.
 
+To see it working before you set up your own app, try the <auro-hyperlink href="/getting-started/developers/ai-demo" relative>AI tooling demo</auro-hyperlink>. It's a 45-minute, hands-on walkthrough with two small apps you can download, React and Svelte, that shows what `auro init` changes for TypeScript, VS Code, and an AI assistant.
+
 <auro-header level="2">Set up your app with auro init</auro-header>
 
 Run these commands from the root of your app, after you install your Auro components:
@@ -36,11 +38,11 @@ Run `npx auro init` again after you add or upgrade an Auro package.
 | `auro.config.json` | Records each component's tag and your editor choices, so later runs and CI give the same result without prompting. |
 | `.vscode/auro.html-custom-data.json` | VS Code completion and hover for Auro tags and attributes. Written when the project has a `.vscode/` folder. |
 | `.vscode/auro.code-snippets` | Snippets for each component's CSS `::part()` names. Written when the project has a `.vscode/` folder. |
-| `auro-types/auro-jsx.d.ts` | JSX types for React, Preact and Solid 1.x, so TypeScript checks Auro attributes and values. |
+| `auro-types/auro-jsx.d.ts` | JSX types for React, Preact and Solid, so TypeScript checks Auro attributes and values. |
 | `auro-types/auro-svelte.d.ts` | Svelte types, so `svelte-check` checks Auro attributes and values. |
 | `auro-types/auro-elements.d.ts` | Types `document.querySelector('myapp-button')` as the component's class. Written with the JSX or Svelte types. |
 
-`auro init` also adds `auro-types` to your TypeScript config when it needs to, and adds `.gitignore` entries if git would ignore a file it wrote. In an app created from Vite's React or Svelte TypeScript template, the entry goes in `tsconfig.app.json`.
+`auro init` also adds `auro-types` to your TypeScript config when it needs to, and adds `.gitignore` entries if git would ignore a file it wrote. In an app created from one of Vite's TypeScript templates, the entry goes in `tsconfig.app.json`.
 
 <auro-header level="3">Options</auro-header>
 
@@ -55,9 +57,9 @@ Run `npx auro init` again after you add or upgrade an Auro package.
 
 <auro-header level="3">Framework support</auro-header>
 
-- **React, Preact and Solid 1.x:** AI grounding, VS Code completion, and JSX types.
+- **React, Preact, and Solid 1.x and 2.0:** AI grounding, VS Code completion, and JSX types. Solid 2.0 needs auro-cli 5.8.1 or later.
 - **Svelte:** AI grounding, VS Code completion, and Svelte types. `AGENTS.md` also explains Svelte's accessibility warnings on Auro elements.
-- **Vue, Solid 2.0, and plain HTML:** AI grounding and VS Code completion. Type generation for these isn't available yet.
+- **Vue and plain HTML:** AI grounding and VS Code completion. Type generation for Vue isn't available yet.
 
 <auro-header level="2">Ground an assistant without auro init</auro-header>
 
