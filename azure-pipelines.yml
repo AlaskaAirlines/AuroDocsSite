@@ -43,11 +43,10 @@ stages:
         workingDir: '$(System.DefaultWorkingDirectory)'
         verbose: false
         customCommand: 'run build'
+      # No secrets here: anything the build can read can end up in the public bundle. The GitHub
+      # token is given to the server instead (AppSettings in the deploy step below).
       env:
         NODE_OPTIONS: '--max-old-space-size=4096'
-        REACT_APP_GITHUB_API_KEY: $(REACT_APP_GITHUB_API_KEY)
-        VITE_GH_TOKEN: $(REACT_APP_GITHUB_API_KEY)
-        REACT_APP_ADO_PAT: $(REACT_APP_ADO_PAT)
     - publish: '$(System.DefaultWorkingDirectory)/dist'
       artifact: site
 
@@ -119,4 +118,7 @@ stages:
               WebAppName: 'auro-prod-site-w2'
               packageForLinux: '$(Pipeline.Workspace)/site'
               RuntimeStack: 'NODE|24-lts'
-              StartupCommand: 'pm2 serve /home/site/wwwroot --spa --no-daemon'
+              # server/server.cjs serves the site and proxies GitHub queries with GH_TOKEN, so the
+              # token stays on the server.
+              StartupCommand: 'node /home/site/wwwroot/server.cjs'
+              AppSettings: '-GH_TOKEN $(REACT_APP_GITHUB_API_KEY)'

@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import fs from 'fs';
@@ -92,11 +92,35 @@ function surge200Plugin() {
   };
 }
 
+// Copies the production server (server/server.cjs) into dist, which is what gets deployed.
+function copyServerPlugin() {
+  return {
+    name: 'copy-server',
+    closeBundle() {
+      const outDir = path.resolve(__dirname, 'dist');
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.copyFileSync(path.resolve(__dirname, 'server/server.cjs'), path.join(outDir, 'server.cjs'));
+    }
+  };
+}
+
+// In dev and preview, send the site's GitHub queries to GitHub with the token from .env, as
+// server/server.cjs does in production. GH_TOKEN has no VITE_ prefix, so it never reaches the bundle.
+const { GH_TOKEN } = loadEnv('development', process.cwd(), 'GH_');
+const githubProxy = {
+  '/api/github/graphql': {
+    target: 'https://api.github.com',
+    changeOrigin: true,
+    rewrite: () => '/graphql',
+    headers: GH_TOKEN ? { Authorization: `Bearer ${GH_TOKEN}` } : {}
+  }
+};
+
 export default defineConfig({
   // depending on your application, base can also be "/"
   base: '/',
   publicDir: 'public',
-  plugins: [svgr(), react(), surge200Plugin(), copyDepFiles()],
+  plugins: [svgr(), react(), surge200Plugin(), copyDepFiles(), copyServerPlugin()],
   assetsInclude: ['**/*.md', '**/*.zip'],
   resolve: {
     alias: {
@@ -111,7 +135,11 @@ export default defineConfig({
     port: 3000,
     fs: {
       cachedChecks: false
-    }
+    },
+    proxy: githubProxy
+  },
+  preview: {
+    proxy: githubProxy
   },
   esbuild: {
     loader: 'jsx',
