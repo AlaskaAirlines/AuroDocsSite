@@ -504,14 +504,12 @@ import AuroToastReleases from './content/dynamic/toast/releases';
 import AuroFormkitInstall from './content/dynamic/formkit/install';
 import AuroFormkitRelease from './content/dynamic/formkit/releases';
 
-const API_KEY = import.meta.env.VITE_GH_TOKEN;
-
+// GitHub queries go through the site's own server (server/server.cjs, or the dev proxy in
+// vite.config.js), which adds the token. Never put a token in browser code: Vite writes VITE_*
+// values into the public bundle.
 const client = new ApolloClient({
-  uri: 'https://api.github.com/graphql',
-  cache: new InMemoryCache(),
-  headers: {
-    authorization: `Bearer ${API_KEY}`
-  }
+  uri: '/api/github/graphql',
+  cache: new InMemoryCache()
 });
 
 function App() {
